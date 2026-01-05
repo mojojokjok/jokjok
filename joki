@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — photography</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: #f5f5f5;
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+      text-transform: lowercase;
+    }
+
+    header {
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 3rem;
+      letter-spacing: 0.05em;
+      font-weight: 400;
+    }
+
+    header p {
+      margin-top: 1rem;
+      color: #aaa;
+      max-width: 600px;
+      margin-inline: auto;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
+
+    nav a {
+      color: #f5f5f5;
+      text-decoration: none;
+      opacity: 0.6;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    section {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .gallery figure {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.02);
+      opacity: 0.9;
+    }
+
+    .gallery figcaption {
+      font-size: 0.75rem;
+      color: #888;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    /* imperfect layout */
+    .gallery figure:nth-child(3n) {
+      margin-top: 1.5rem;
+    }
+
+    .gallery figure:nth-child(5n) {
+      margin-top: -1rem;
+    }
+
+    /* ABOUT */
+    .about {
+      max-width: 700px;
+      color: #ccc;
+    }
+
+    .about h2 {
+      font-family: "Playfair Display", serif;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    /* LOG */
+    #log {
+      max-width: 600px;
+      color: #aaa;
+    }
+
+    #log h2 {
+      font-family: "Playfair Display", serif;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .log-entry {
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(30px) brightness(0.6);
+      transform: scale(1.1);
+    }
+
+    .lightbox img {
+      position: relative;
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      z-index: 1;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      z-index: 2;
+      opacity: 0.8;
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>your name</h1>
+    <p>photography — moments i didn’t want to forget.</p>
+    <nav>
+      <a href="#work">work</a>
+      <a href="#about">about</a>
+      <a href="#log">log</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <section id="work">
+    <div class="gallery">
+      <figure>
+        <img src="images/photo1.jpg" alt="took this while waiting for nothing to happen">
+        <figcaption>took this while waiting for nothing to happen</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/photo2.jpg" alt="light did most of the work here">
+        <figcaption>light did most of the work here</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/photo3.jpg" alt="still thinking about this one">
+        <figcaption>still thinking about this one</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/photo4.jpg" alt="almost didn’t take this">
+        <figcaption>almost didn’t take this</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <h2>about</h2>
+      <p>
+        i take photos when something feels quiet, strange, or familiar in a way i can’t explain.
+        this is less a portfolio and more a record of paying attention.
+      </p>
+    </div>
+  </section>
+
+  <section id="log">
+    <h2>log</h2>
+    <p class="log-entry">jan 3 — forgot why i brought the camera.</p>
+    <p class="log-entry">dec 18 — bad weather, good light.</p>
+    <p class="log-entry">nov 29 — trying not to overthink it.</p>
+  </section>
+
+  <section id="contact">
+    <h2>contact</h2>
+    <p>email: yourname@email.com</p>
+    <p>instagram: @yourhandle</p>
+  </section>
+
+  <footer>
+    © 2026 your name
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-bg" id="lightboxBg"></div>
+    <span class="lightbox-close" id="lightboxClose">×</span>
+    <img id="lightboxImg" src="" alt="expanded photo" />
+  </div>
+
+  <script>
+    const images = document.querySelectorAll('.gallery img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxBg = document.getElementById('lightboxBg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.classList.add('active');
+        lightboxImg.src = img.src;
+        lightboxBg.style.backgroundImage = `url(${img.src})`;
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxBg) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
